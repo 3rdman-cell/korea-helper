@@ -1,0 +1,26 @@
+{
+ "name": "Moving Day Checklist · Korea Helper",
+ "short_name": "Moving Day",
+ "start_url": "./moving.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#AE3EC9",
+ "lang": "en",
+ "description": "Before, during and after a move in Korea — with your report deadline",
+ "icons": [
+  {
+   "src": "moving-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "moving-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./moving.html"
+}

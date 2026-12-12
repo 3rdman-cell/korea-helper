@@ -1,0 +1,26 @@
+{
+ "name": "Korean Counters Trainer · Korea Helper",
+ "short_name": "Counters",
+ "start_url": "./counters.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#2B8A3E",
+ "lang": "en",
+ "description": "개, 명, 마리, 잔, 병… count anything the Korean way",
+ "icons": [
+  {
+   "src": "counters-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "counters-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./counters.html"
+}

@@ -1,0 +1,26 @@
+{
+ "name": "Apartment Living Guide · Korea Helper",
+ "short_name": "Apartment Life",
+ "start_url": "./apartment.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#F08C00",
+ "lang": "en",
+ "description": "Management office, floor noise, parcels and heating in Korean homes",
+ "icons": [
+  {
+   "src": "apartment-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "apartment-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./apartment.html"
+}

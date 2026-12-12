@@ -1,0 +1,26 @@
+{
+ "name": "Government Office Talk · Korea Helper",
+ "short_name": "Gov Office",
+ "start_url": "./govoffice.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#3B5BDB",
+ "lang": "en",
+ "description": "Immigration, community center and certificate-office Korean",
+ "icons": [
+  {
+   "src": "govoffice-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "govoffice-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./govoffice.html"
+}
