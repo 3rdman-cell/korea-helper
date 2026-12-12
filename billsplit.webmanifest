@@ -1,0 +1,26 @@
+{
+ "name": "Group Bill Splitter · Korea Helper",
+ "short_name": "Bill Split",
+ "start_url": "./billsplit.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#2F9E44",
+ "lang": "en",
+ "description": "Split a Korean bill and send the group a message",
+ "icons": [
+  {
+   "src": "billsplit-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "billsplit-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./billsplit.html"
+}

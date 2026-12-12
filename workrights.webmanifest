@@ -1,0 +1,26 @@
+{
+ "name": "Worker Rights Korea · Korea Helper",
+ "short_name": "Worker Rights",
+ "start_url": "./workrights.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#C92A2A",
+ "lang": "en",
+ "description": "Minimum wage, contracts, overtime, severance — and where to get help",
+ "icons": [
+  {
+   "src": "workrights-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "workrights-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./workrights.html"
+}

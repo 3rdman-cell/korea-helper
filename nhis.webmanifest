@@ -1,0 +1,26 @@
+{
+ "name": "Health Insurance Guide · Korea Helper",
+ "short_name": "Health Insurance",
+ "start_url": "./nhis.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#0CA678",
+ "lang": "en",
+ "description": "How National Health Insurance works for foreign residents",
+ "icons": [
+  {
+   "src": "nhis-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "nhis-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./nhis.html"
+}

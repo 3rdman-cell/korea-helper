@@ -1,0 +1,26 @@
+{
+ "name": "Part-time Pay Calculator · Korea Helper",
+ "short_name": "Pay Calc",
+ "start_url": "./paycalc.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#2F9E44",
+ "lang": "en",
+ "description": "Weekly and monthly pay with 2027 minimum wage and holiday allowance",
+ "icons": [
+  {
+   "src": "paycalc-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "paycalc-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./paycalc.html"
+}

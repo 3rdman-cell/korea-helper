@@ -1,0 +1,26 @@
+{
+ "name": "Phone & Bank Setup · Korea Helper",
+ "short_name": "Phone & Bank",
+ "start_url": "./phonebank.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#1864AB",
+ "lang": "en",
+ "description": "Get a Korean phone number and bank account, step by step",
+ "icons": [
+  {
+   "src": "phonebank-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "phonebank-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./phonebank.html"
+}

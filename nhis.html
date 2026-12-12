@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Health Insurance Guide · Korea Helper</title>
+<meta name="description" content="How National Health Insurance works for foreign residents">
+<meta name="theme-color" content="#0CA678">
+<link rel="manifest" href="nhis.webmanifest">
+<link rel="icon" href="nhis-192.png"><link rel="apple-touch-icon" href="nhis-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --ink:#151A21; --sub:#5E6773; --line:#DFE3E8;
+  --brand:#0F766E; --brand-2:#14B8A6; --brand-soft:#E6F4F1;
+  --red:#DC2626; --red-soft:#FDECEC; --orange:#EA580C; --orange-soft:#FEF1E7;
+  --yellow:#B45309; --yellow-soft:#FEF7E0; --green:#15803D; --green-soft:#E8F6EC;
+  --blue:#2563EB; --blue-soft:#EAF0FE;
+  --radius:16px; --fs:16px;
+}
+body.big{--fs:19px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.5 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+header.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--bg) 85%,transparent);padding:calc(14px + env(safe-area-inset-top)) 16px 10px;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px}
+.top h1{font-size:1.15em;margin:0;letter-spacing:-.01em}
+.top .sp{flex:1}
+.iconbtn{border:0;background:var(--card);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;box-shadow:0 1px 0 var(--line)}
+.iconbtn svg{width:20px;height:20px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}
+.summary.c3{grid-template-columns:repeat(3,1fr)}
+.summary.c2{grid-template-columns:repeat(2,1fr)}
+.sbox{border:0;background:var(--card);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:0 1px 0 var(--line)}
+.sbox b{display:block;font-size:1.4em;line-height:1.2}
+.sbox span{font-size:.78em;color:var(--sub)}
+.sbox.on{outline:2px solid var(--brand)}
+.banner{background:var(--red-soft);color:#7F1D1D;border-radius:var(--radius);padding:12px 14px;margin-bottom:12px}
+.banner.info{background:var(--brand-soft);color:var(--ink)}
+.search{display:flex;gap:8px;margin-bottom:12px}
+.search input,.inp{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;gap:12px;background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:0 1px 0 var(--line);cursor:pointer;align-items:center}
+.thumb{width:52px;height:52px;border-radius:12px;background:var(--brand-soft);flex:none;object-fit:cover;display:grid;place-items:center;color:var(--brand);font-weight:700;font-size:.9em;text-align:center;line-height:1.15}
+.meta{flex:1;min-width:0}
+.meta .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .sub{color:var(--sub);font-size:.85em}
+.badge{flex:none;border-radius:999px;padding:4px 10px;font-size:.8em;font-weight:700;white-space:nowrap}
+.b-exp,.b-red{background:var(--red-soft);color:var(--red)} .b-soon,.b-orange{background:var(--orange-soft);color:var(--orange)}
+.b-mid,.b-yellow{background:var(--yellow-soft);color:var(--yellow)} .b-ok,.b-green{background:var(--green-soft);color:var(--green)}
+.b-blue{background:var(--blue-soft);color:var(--blue)} .b-gray{background:#EEF0F3;color:var(--sub)}
+.empty{text-align:center;color:var(--sub);padding:36px 12px}
+.empty .big{font-size:1.1em;color:var(--ink);font-weight:700;margin-bottom:6px}
+.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(84px + env(safe-area-inset-bottom));border:0;background:var(--brand);color:#fff;border-radius:18px;padding:14px 18px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;gap:8px;align-items:center;z-index:6}
+.fab svg{width:20px;height:20px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:7}
+nav.tabs .in{display:flex;max-width:560px;width:100%}
+nav.tabs button{flex:1;border:0;background:none;padding:10px 0 12px;color:var(--sub);font-size:.78em;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button.on{color:var(--brand);font-weight:700}
+section.view{display:none} section.view.on{display:block}
+h2{font-size:1.05em;margin:8px 0 10px}
+h4{margin:6px 0}
+.card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:0 1px 0 var(--line);margin-bottom:12px}
+.card p{margin:.3em 0;color:var(--sub)}
+.card > b:first-child,.card > p:first-child b{color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center}
+.row.wrap2{flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:700;background:var(--brand-soft);color:var(--brand);text-align:center}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.danger{background:var(--red-soft);color:var(--red)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.block{width:100%;display:block}
+.btn.sm{padding:7px 10px;font-size:.85em;border-radius:10px}
+.btn:disabled{opacity:.45}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}
+.chk input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.chk .tx{flex:1;min-width:0}
+.chk .tx small{display:block;color:var(--sub);font-size:.8em}
+.chk .st{margin-left:auto;font-size:.8em;font-weight:700}
+.chk .del{border:0;background:none;color:var(--sub);padding:4px 6px}
+.chk.done .tx > span{text-decoration:line-through;color:var(--sub)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.85em;color:var(--sub)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.seg{display:flex;background:#E9ECF0;border-radius:12px;padding:3px;gap:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:8px 6px;font-size:.88em;color:var(--sub)}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.bar{height:10px;background:#E9ECF0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--sub)}
+.big-num{font-size:2em;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.muted{color:var(--sub)}
+.center{text-align:center}
+/* sheet */
+.sheet{position:fixed;inset:0;background:rgba(10,15,20,.45);display:none;z-index:20;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.panel h3{margin:4px 0 12px;font-size:1.1em}
+label.f{display:block;margin-bottom:12px}
+label.f span{display:block;font-size:.85em;color:var(--sub);margin-bottom:4px}
+label.f input,label.f select,label.f textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photo{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.photo .pv{width:84px;height:84px;border-radius:14px;background:var(--brand-soft);object-fit:cover;display:grid;place-items:center;color:var(--brand);font-size:.8em;text-align:center}
+.hint{font-size:.8em;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#151A21;color:#fff;border-radius:12px;padding:10px 14px;font-size:.9em;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:86vw;text-align:center}
+.toast.on{opacity:1}
+.foot{color:var(--sub);font-size:.78em;text-align:center;margin:18px 0}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:8px 0;gap:10px}
+.lock{display:inline-block;font-size:.72em;font-weight:700;background:var(--yellow-soft);color:var(--yellow);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+
+/* KX — Korea Helper Kit additions */
+.ph{background:var(--card);border-radius:var(--radius);padding:12px 14px;box-shadow:0 1px 0 var(--line)}
+.ph .e{font-weight:700;font-size:.95em}
+.ph .k{font-size:1.32em;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-top:2px;word-break:keep-all}
+.ph .r{color:var(--sub);font-size:.86em;font-style:italic}
+.ph .n{color:var(--sub);font-size:.82em;margin-top:4px}
+.ph.ko1 .k{font-size:1.25em;margin-top:0}
+.ph.ko1 .e{font-weight:600;font-size:.95em;margin-top:2px}
+.ph .acts{display:flex;gap:6px;margin-top:8px}
+.ph .acts button{border:0;background:var(--brand-soft);color:var(--brand);border-radius:10px;height:34px;min-width:38px;padding:0 10px;display:grid;place-items:center;font-size:.8em;font-weight:700}
+.ph .acts button svg{width:18px;height:18px}
+.ph .acts button.on{background:var(--brand);color:#fff}
+.ph.locked{opacity:.75}
+.ph.locked .k{filter:blur(6px);user-select:none}
+.secT{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-weight:800;font-size:.95em}
+.secT small{color:var(--sub);font-weight:500}
+.kc{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:8px;padding:0 6px;font-weight:700;cursor:pointer;margin:0 1px}
+.kc i{font-style:normal;color:var(--sub);font-weight:500;font-size:.85em}
+.show{position:fixed;inset:0;background:#fff;z-index:40;display:none;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+.show.on{display:flex}
+.show .sk{font-weight:800;line-height:1.3;word-break:keep-all;color:#111;white-space:pre-line}
+.show .se{color:#555;margin-top:18px;font-size:1.05em;white-space:pre-line}
+.show .sr{color:#888;margin-top:6px;font-style:italic;font-size:.95em}
+.show .sbtns{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.show .tag{position:absolute;top:calc(18px + env(safe-area-inset-top));font-size:.85em;color:#888}
+.flash{background:var(--card);border-radius:22px;min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;box-shadow:0 2px 0 var(--line);cursor:pointer;margin-bottom:12px}
+.flash .k{font-size:2.2em;font-weight:800;line-height:1.25;word-break:keep-all}
+.flash .r{color:var(--sub);font-style:italic;margin-top:6px}
+.flash .e{font-size:1.15em;font-weight:700;margin-top:14px;color:var(--brand)}
+.opts{display:grid;gap:8px}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;text-align:left;font-weight:600}
+.opt.ok{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.opt.no{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.call{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--radius);padding:12px 14px;box-shadow:0 1px 0 var(--line);text-decoration:none;color:var(--ink);margin-bottom:8px}
+.call .num{font-size:1.5em;font-weight:800;color:var(--red);min-width:74px}
+.call .tx{flex:1}
+.call .tx small{display:block;color:var(--sub)}
+.acc{background:var(--card);border-radius:var(--radius);box-shadow:0 1px 0 var(--line);margin-bottom:10px;overflow:hidden}
+.acc > button{width:100%;border:0;background:none;text-align:left;padding:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+.acc > button::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);transition:transform .2s}
+.acc.open > button::after{transform:rotate(-135deg)}
+.acc .bd{display:none;padding:0 14px 14px;color:var(--ink)}
+.acc.open .bd{display:block}
+.acc .bd p{margin:.45em 0}
+.acc .bd ul{margin:.4em 0;padding-left:1.2em}
+.pv{background:var(--card);border:2px solid var(--brand);border-radius:18px;padding:16px;margin:12px 0}
+.pv .k{font-size:1.25em;font-weight:800;white-space:pre-line;word-break:keep-all;line-height:1.45}
+.pv .e{color:var(--sub);margin-top:8px;white-space:pre-line;font-size:.9em}
+.opt-chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:.88em}
+.opt-chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.opt-chip .lk{font-size:.75em;margin-left:3px}
+.res{background:var(--brand);color:#fff;border-radius:18px;padding:16px;margin:12px 0}
+.res .big-num{color:#fff}
+.res small{opacity:.85}
+.tbl{width:100%;border-collapse:collapse;font-size:.92em}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}
+.tbl th{color:var(--sub);font-weight:600;font-size:.85em}
+.tbl tr.hl td{background:var(--brand-soft);font-weight:800}
+.prog{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.prog .bar{flex:1}
+.due{font-size:.75em;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px}
+.hub-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hub-a{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:0 1px 0 var(--line);text-decoration:none;color:var(--ink)}
+.hub-a .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.hub-a .ic svg{width:24px;height:24px}
+.hub-a b{font-size:.92em;line-height:1.25}
+.hub-a span{font-size:.78em;color:var(--sub);line-height:1.3}
+.lang{border:0;background:var(--card);border-radius:12px;height:40px;padding:0 10px;font-weight:700;box-shadow:0 1px 0 var(--line);font-size:.85em}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:2px 10px;font-size:.78em;font-weight:700}
+
+:root{--brand:#0CA678;--brand-2:#0CA678;--brand-soft:#E3F8F1}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+  <h1>Health Insurance</h1><div class="sp"></div>
+  <button class="lang" id="btnLang" aria-label="Language">EN</button>
+  <button class="iconbtn" id="btnBig" aria-label="Larger text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18 9 6l5 12M6 14h6M16 18l2.5-6 2.5 6M17 16h3"/></svg></button>
+</header>
+<main class="wrap" id="main"></main>
+<nav class="tabs"><div class="in" id="tabs"></div></nav>
+<div class="show" id="show"><div class="tag">Show this screen · 이 화면을 보여 드려요</div><div class="sk"></div><div class="se"></div><div class="sr"></div><div class="sbtns"><button class="btn" data-say="1">🔊</button><button class="btn pri">✕</button></div></div>
+<div class="sheet" id="ask" style="align-items:center"><div class="panel" style="border-radius:20px;max-width:360px;margin:16px"><p id="askMsg" style="margin:4px 0 16px;font-weight:700;white-space:pre-line"></p><div class="grid2"><button class="btn" id="askNo">No</button><button class="btn pri" id="askYes">Yes</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>window.APP={"slug":"nhis","name":"Health Insurance Guide","short":"Health Insurance","group":"life","tabs":[{"id":"g","label":"Guide","icon":"<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/>","mod":{"type":"guide","sections":[{"t":"Who joins","p":["Most foreign residents with a residence card are enrolled after **6 months** of stay.","Students (D-2, D-4 study) and marriage immigrants are enrolled from entry.","If you work for a company, you're usually enrolled through work (직장가입자), and the premium is split with your employer."]},{"t":"Premiums","p":["Self-employed and non-working residents (지역가입자) pay a monthly premium set by NHIS — for many foreigners at least the national average premium. Students get a reduction.","Bills arrive by post or app; you can set up automatic payment."]},{"t":"Unpaid premiums","p":["Unpaid premiums can block benefits and can affect visa extensions — keep payments up to date."]},{"t":"What's covered","p":["Most clinic and hospital treatment; you pay a share (often around 30% at clinics). Non-covered items (비급여) are paid in full."]},{"t":"Family members","p":["Spouses and children may be added as dependents if they meet the rules; recent arrivals usually need to wait 6 months."]}],"calls":[{"n":"1577-1000","t":"NHIS customer center","d":"Ask for foreign-language help"},{"n":"1345","t":"Immigration Contact Center","d":"Visa questions"}],"free":3}},{"id":"w","label":"Words","icon":"<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"/>","mod":{"type":"glossary","sections":[{"t":"Insurance words","items":[{"e":"National Health Insurance Service (NHIS)","k":"국민건강보험공단","r":"gungmingeongangboheomgongdan"},{"e":"employee subscriber (through work)","k":"직장가입자","r":"jikjanggaipja"},{"e":"regional subscriber (self-paying)","k":"지역가입자","r":"jiyeokgaipja"},{"e":"dependent","k":"피부양자","r":"pibuyangja"},{"e":"premium","k":"보험료","r":"boheomnyo"},{"e":"bill","k":"고지서","r":"gojiseo"},{"e":"payment","k":"납부","r":"napbu"},{"e":"unpaid / in arrears","k":"체납","r":"chenap"},{"e":"automatic payment","k":"자동이체","r":"jadongiche"},{"e":"insurance certificate","k":"건강보험증","r":"geongangboheomjeung"},{"e":"your share of the cost","k":"본인부담금","r":"boninbudamgeum"},{"e":"not covered by insurance","k":"비급여","r":"bigeubyeo"},{"e":"reduction","k":"경감","r":"gyeonggam"},{"e":"start of coverage","k":"자격 취득","r":"jagyeok chwideuk"},{"e":"end of coverage","k":"자격 상실","r":"jagyeok sangsil"}]}]}},{"id":"p","label":"Phrases","icon":"<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 10h8M8 13h5\"/>","mod":{"type":"phrases","sections":[{"t":"At NHIS / hospital","items":[{"e":"Am I enrolled in health insurance?","k":"제가 건강보험에 가입돼 있어요?","r":"jega geongangboheome gaipdwae isseoyo?"},{"e":"How much is my premium?","k":"제 보험료가 얼마예요?","r":"je boheomnyoga eolmayeyo?"},{"e":"I'd like to set up automatic payment","k":"자동이체 신청하고 싶어요","r":"jadongiche sincheonghago sipeoyo"},{"e":"Can I add my family as dependents?","k":"가족을 피부양자로 올릴 수 있어요?","r":"gajogeul pibuyangjaro ollil su isseoyo?"},{"e":"Is this covered by insurance?","k":"이거 보험 적용돼요?","r":"igeo boheom jeogyongdwaeyo?"},{"e":"I'm leaving Korea permanently","k":"한국을 아주 떠나요","r":"hangugeul aju tteonayo"}]}]}}],"about":{"en":"Who must join Korea's National Health Insurance, how premiums work, what's covered, and the words on your bill.","ko":"외국인 건강보험 안내."},"lic":{"KL05":"KX|nhis","KLIF":"KX|life","KALL":"KX|all"},"freeText":{"en":"Free version: about 40% of the content is open. An access code unlocks everything on this device.","ko":"무료판은 내용의 약 40%가 열려 있어요. 이용 코드를 넣으면 이 기기에서 전부 열려요."},"disclaimer":{"en":"General information only, checked in December 2026. Rules, prices and phone numbers can change — confirm with the official source before acting. Not legal, medical or financial advice.","ko":"2026년 12월에 확인한 일반 정보예요. 규정·요금·전화번호는 바뀔 수 있으니 공식 기관에서 꼭 다시 확인하세요. 법률·의료·재무 자문이 아닙니다."},"hub":"index.html","version":1};</script>
+<script>
+/* KX engine — Korea Helper Kit (OMNIVERSUM LAB). One engine, data-driven apps. */
+(()=>{
+const A=window.APP;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const p2=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parseD=s=>{if(!s)return null;const[y,m,d]=String(s).split("-").map(Number);return y&&m&&d?new Date(y,m-1,d):null};
+const isoD=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dleft=d=>Math.round((d-today())/864e5);
+const num=v=>Number(String(v??"").replace(/[^0-9.\-]/g,""))||0;
+const krw=n=>"₩"+Math.round(n).toLocaleString("en-US");
+const fmtN=n=>Math.round(n).toLocaleString("en-US");
+/* ---------- i18n (UI chrome) ---------- */
+const UI={
+en:{settings:"Settings",search:"Search English, Korean or romanization",all:"All",saved:"Saved",speak:"Listen",show:"Show",copy:"Copy",copied:"Copied",noTTS:"This browser has no Korean voice. Try Chrome, or install a Korean voice in your phone settings.",
+full:"Full version",freeNote:"Free version: some items are locked.",locked:"is in the full version. Enter your access code in Settings.",code:"Access code",unlock:"Unlock",unlocked:"Full version unlocked. Thank you!",badCode:"Please check the access code.",proOn:"Full version is active on this device.",
+lang:"App language",voice:"Voice speed",textSize:"Larger text",backup:"Backup & restore",bkSave:"Save backup",bkLoad:"Restore",bkDone:"Backup saved.",bkBad:"This is not a backup file for this app.",restored:"Restored.",install:"Add to home screen",installBtn:"Install app",
+about:"About this app",more:"More Korea Helper apps",tapClose:"Tap anywhere to close",showStaff:"Show this screen to staff",empty:"Nothing here yet.",noMatch:"No match. Try another word.",
+flash:"Flashcards",quiz:"Quiz",next:"Next",again:"Again",gotit:"Got it",score:"Score",reverse:"English → Korean",tapFlip:"Tap to flip",known:"known",
+progress:"done",anchor:"Set the date",export:"Add to calendar",clear:"Reset",resetAsk:"Reset all checks?",yes:"Yes",no:"No",
+add:"Add",del:"Delete",total:"Total",date:"Date",amount:"Amount",note:"Note",cat:"Category",copyKo:"Copy Korean",daysLeft:"days left",today:"Today",overdue:"overdue",
+offline:"Works offline after the first visit.",yourData:"Your data stays on this device only."},
+ko:{settings:"설정",search:"영어·한국어·로마자로 검색",all:"전체",saved:"저장",speak:"듣기",show:"보여주기",copy:"복사",copied:"복사했어요",noTTS:"이 브라우저에는 한국어 음성이 없어요. 크롬을 쓰거나 휴대폰 설정에서 한국어 음성을 설치해 주세요.",
+full:"정식판",freeNote:"무료판: 일부 항목이 잠겨 있어요.",locked:"항목은 정식판에서 열려요. 설정에서 이용 코드를 넣어 주세요.",code:"이용 코드",unlock:"등록",unlocked:"정식판이 열렸어요. 감사합니다!",badCode:"이용 코드를 다시 확인해 주세요.",proOn:"이 기기에서 정식판을 쓰고 있어요.",
+lang:"앱 언어",voice:"읽기 속도",textSize:"글자 크게",backup:"백업과 복원",bkSave:"백업 저장",bkLoad:"복원",bkDone:"백업을 저장했어요.",bkBad:"이 앱의 백업 파일이 아니에요.",restored:"복원했어요.",install:"홈 화면에 설치",installBtn:"앱으로 설치",
+about:"앱 소개",more:"코리아 헬퍼 앱 더 보기",tapClose:"아무 곳이나 누르면 닫혀요",showStaff:"이 화면을 직원에게 보여 주세요",empty:"아직 없어요.",noMatch:"찾는 내용이 없어요.",
+flash:"카드",quiz:"퀴즈",next:"다음",again:"다시",gotit:"알아요",score:"점수",reverse:"영어 → 한국어",tapFlip:"눌러서 뒤집기",known:"외움",
+progress:"완료",anchor:"날짜 입력",export:"캘린더에 추가",clear:"초기화",resetAsk:"체크를 모두 지울까요?",yes:"예",no:"아니요",
+add:"추가",del:"삭제",total:"합계",date:"날짜",amount:"금액",note:"메모",cat:"분류",copyKo:"한국어 복사",daysLeft:"일 남음",today:"오늘",overdue:"지남",
+offline:"처음 연 뒤에는 인터넷 없이도 열려요.",yourData:"기록은 이 기기에만 저장돼요."}};
+let LANG=localStorage.getItem("kx.lang")||((navigator.language||"").startsWith("ko")?"ko":"en");
+const t=k=>(UI[LANG]&&UI[LANG][k])||UI.en[k]||k;
+const tx=v=>v==null?"":typeof v==="string"?v:(v[LANG]||v.en||"");
+/* ---------- storage ---------- */
+const KEY="kx."+A.slug;
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage is full.")}};
+const bag=id=>(S[id]=S[id]||{});
+/* ---------- toast / ask ---------- */
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+function ask(m){return new Promise(r=>{$("#askMsg").textContent=m;$("#askYes").textContent=t("yes");$("#askNo").textContent=t("no");const d=$("#ask");d.classList.add("on");const done=v=>{d.classList.remove("on");r(v)};$("#askYes").onclick=()=>done(true);$("#askNo").onclick=()=>done(false)})}
+function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast(t("copied"))}catch(e){const ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(t("copied"))}catch(_){}ta.remove()}}
+/* ---------- speech ---------- */
+let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};if("speechSynthesis" in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function speak(text){if(!("speechSynthesis" in window)){toast(t("noTTS"));return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text).replace(/[•·]/g,""));u.lang="ko-KR";u.rate=Number(localStorage.getItem("kx.rate")||.9);const v=voices.find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;else if(voices.length&&!voices.some(v=>/ko/i.test(v.lang)))toast(t("noTTS"));speechSynthesis.speak(u)}
+/* ---------- show (full screen) ---------- */
+function show(k,e,r){const o=$("#show");$(".sk",o).textContent=k;$(".se",o).textContent=e||"";$(".sr",o).textContent=r||"";const len=Math.max(...String(k).split("\n").map(s=>s.length));const lines=String(k).split("\n").length;const w=Math.min(innerWidth,700);let fs=Math.min(w/Math.max(len,1)*1.15,(innerHeight*.55)/(lines*1.35),96);$(".sk",o).style.fontSize=Math.max(fs,24)+"px";o.classList.add("on");o._k=k}
+/* ---------- license ---------- */
+const ABC="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
+function checkOf(salt,body){let h=fnv(salt+"|"+body),h2=fnv(body+"|"+h.toString(16)),o="";for(let i=0;i<4;i++)o+=ABC[(i<2?h:h2)>>>((i%2)*5)&31];return o}
+function codeOk(code){const c=String(code||"").toUpperCase().replace(/[^0-9A-Z]/g,"");for(const p in A.lic){if(c.startsWith(p)&&c.length===p.length+12){const b=c.slice(p.length);if([...b].every(ch=>ABC.includes(ch))&&checkOf(A.lic[p],b.slice(0,8))===b.slice(8))return p}}return null}
+const LKEYS=()=>["kx.lic."+A.slug,"kx.lic."+A.group,"kx.lic.all"];
+const PRO=()=>LKEYS().some(k=>{try{return !!codeOk(localStorage.getItem(k))}catch(e){return false}});
+function need(what){if(PRO())return true;toast(`“${what||t("full")}” ${t("locked")}`);return false}
+function register(v){const p=codeOk(v);if(!p){toast(t("badCode"));return false}const salt=A.lic[p];const k=salt==="KX|all"?"kx.lic.all":salt==="KX|"+A.group?"kx.lic."+A.group:"kx.lic."+A.slug;try{localStorage.setItem(k,String(v).toUpperCase().trim())}catch(e){}toast(t("unlocked"));renderAll();return true}
+/* ---------- icons ---------- */
+const IC={say:'<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',show:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
+const svg=(n,f)=>`<svg viewBox="0 0 24 24" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+/* ---------- inline Korean chips in guide text: [[한국어|English]] ---------- */
+function rich(s){return esc(s).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,(m,k,e)=>`<span class="kc" data-k="${k}">${k} <i>${e}</i></span>`).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+document.addEventListener("click",e=>{const c=e.target.closest(".kc");if(c){speak(c.dataset.k)}});
+/* ---------- free/lock helpers ---------- */
+const freeN=(sec,n)=>sec.free!=null?sec.free:Math.max(1,Math.ceil(n*.4));
+/* =========================================================
+   MODULES
+   ========================================================= */
+const M={};
+/* phrases / glossary: sections[{t,items:[{e,k,r,n}]}] */
+M.phrases=M.glossary=(el,mod,id)=>{
+  const B=bag(id);B.fav=B.fav||[];let cur=-1,q="";
+  const ko1=mod.type==="glossary";
+  el.innerHTML=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="search"><input type="search" placeholder="${t("search")}"></div><div class="chips"></div><div class="list"></div>`;
+  const chips=$(".chips",el),list=$(".list",el);
+  const drawChips=()=>{chips.innerHTML=[`<button class="chip${cur===-1?" on":""}" data-s="-1">${t("all")}</button>`,`<button class="chip${cur===-2?" on":""}" data-s="-2">★ ${t("saved")}</button>`,...mod.sections.map((s,i)=>`<button class="chip${cur===i?" on":""}" data-s="${i}">${esc(tx(s.t))}</button>`)].join("")};
+  chips.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cur=+b.dataset.s;drawChips();draw()};
+  $("input",el).oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};
+  const card=(it,key,lock)=>`<div class="ph${ko1?" ko1":""}${lock?" locked":""}" data-key="${key}">${ko1?`<div class="k">${esc(it.k)}</div><div class="r">${esc(it.r)}</div><div class="e">${esc(tx(it.e))}</div>`:`<div class="e">${esc(tx(it.e))}</div><div class="k">${lock?"••••• •••••":esc(it.k)}</div><div class="r">${lock?"":esc(it.r)}</div>`}${it.n&&!lock?`<div class="n">${esc(tx(it.n))}</div>`:""}
+   <div class="acts">${lock?`<button data-a="lock">${svg("lock")}</button><span class="pill" style="align-self:center">${t("full")}</span>`:`<button data-a="say" aria-label="${t("speak")}">${svg("say")}</button><button data-a="show" aria-label="${t("show")}">${svg("show")}</button><button data-a="fav" class="${B.fav.includes(key)?"on":""}" aria-label="${t("saved")}">${svg("star",B.fav.includes(key))}</button><button data-a="copy" aria-label="${t("copy")}">${svg("copy")}</button>`}</div></div>`;
+  const draw=()=>{const pro=PRO();let html="",cnt=0;
+    mod.sections.forEach((s,si)=>{if(cur>=0&&cur!==si)return;const fn=freeN(s,s.items.length);let part="";
+      s.items.forEach((it,ii)=>{const key=si+"-"+ii;if(cur===-2&&!B.fav.includes(key))return;
+        if(q){const hay=(tx(it.e)+" "+it.k+" "+it.r+" "+tx(it.n||"")).toLowerCase();if(!hay.includes(q))return}
+        const lock=!pro&&ii>=fn;part+=card(it,key,lock);cnt++});
+      if(part)html+=(cur<0?`<div class="secT">${esc(tx(s.t))}</div>`:"")+part});
+    list.innerHTML=html||`<div class="empty">${cur===-2?t("empty"):t("noMatch")}</div>`};
+  list.onclick=e=>{const b=e.target.closest("button[data-a]");const c=e.target.closest(".ph");if(!c)return;const[si,ii]=c.dataset.key.split("-").map(Number);const it=mod.sections[si].items[ii];
+    const a=b?b.dataset.a:(c.classList.contains("locked")?"lock":"say");
+    if(a==="lock"){need(tx(it.e));return}
+    if(a==="say")speak(it.k);else if(a==="show")show(it.k,tx(it.e),it.r);else if(a==="copy")copy(it.k);
+    else if(a==="fav"){const k=c.dataset.key;const i=B.fav.indexOf(k);if(i<0)B.fav.push(k);else B.fav.splice(i,1);save();draw()}};
+  drawChips();draw();
+};
+/* builder: groups[{id,t,multi,opts:[{e,k,pro}]}], inputs[{id,t,ph,k}], tpl{k,e} or head/foot list mode */
+M.builder=(el,mod,id)=>{
+  const B=bag(id);B.sel=B.sel||{};B.inp=B.inp||{};
+  el.innerHTML=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="grp"></div><div class="pv"><div class="k"></div><div class="e"></div></div><div class="grid3"><button class="btn pri" data-a="show">${t("show")}</button><button class="btn" data-a="say">${t("speak")}</button><button class="btn" data-a="copy">${t("copy")}</button></div>`;
+  const grp=$(".grp",el);
+  const drawG=()=>{const pro=PRO();const ins=(mod.inputs||[]).map(f=>`<label class="f"><span>${esc(tx(f.t))}</span><input data-i="${f.id}" value="${esc(B.inp[f.id]||"")}" placeholder="${esc(tx(f.ph||""))}"></label>`).join("");grp.innerHTML=(mod.tpl?"":ins)+
+    mod.groups.map(g=>`<div class="card"><p><b>${esc(tx(g.t))}</b>${g.multi?` <span class="hint">(${LANG==="ko"?"여러 개 선택":"choose any"})</span>`:""}</p><div class="chips" style="margin:8px 0 0">${g.opts.map((o,oi)=>{const lk=o.pro&&!pro;const on=(B.sel[g.id]||[]).includes(oi);return `<button class="opt-chip${on?" on":""}" data-g="${g.id}" data-o="${oi}">${esc(tx(o.e))}${lk?`<span class="lk">🔒</span>`:""}</button>`}).join("")}</div></div>`).join("")+(mod.tpl?ins:"")};
+  const text=()=>{const L={k:[],e:[]};const get=(g,f)=>(B.sel[g.id]||[]).map(i=>g.opts[i]).filter(Boolean).map(o=>f==="k"?o.k:tx(o.e));
+    if(mod.tpl){let k=mod.tpl.k,e=tx(mod.tpl.e);mod.groups.forEach(g=>{const ks=get(g,"k"),es=get(g,"e");k=k.replace(`{${g.id}}`,ks.join(g.join||", "));e=e.replace(`{${g.id}}`,es.join(", "))});(mod.inputs||[]).forEach(f=>{const v=(B.inp[f.id]||"").trim();k=k.replace(`{${f.id}}`,v);e=e.replace(`{${f.id}}`,v)});const cl=x=>x.split("\n").map(l=>l.replace(/ {2,}/g," ").replace(/ ([,.?])/g,"$1").trim()).filter(l=>l&&!/[:：]$/.test(l)).join("\n");return{k:cl(k),e:cl(e)}}
+    if(mod.head){L.k.push(mod.head.k);L.e.push(tx(mod.head.e))}
+    (mod.inputs||[]).forEach(f=>{const v=(B.inp[f.id]||"").trim();if(v){L.k.push(f.k?f.k.replace("{v}",v):v);L.e.push(tx(f.t)+": "+v)}});
+    mod.groups.forEach(g=>{(B.sel[g.id]||[]).forEach(i=>{const o=g.opts[i];if(!o)return;L.k.push((g.pre??"• ")+o.k);L.e.push("• "+tx(o.e))})});
+    if(mod.foot){L.k.push(mod.foot.k);L.e.push(tx(mod.foot.e))}
+    return{k:L.k.join("\n"),e:L.e.join("\n")}};
+  const drawP=()=>{const r=text();$(".pv .k",el).textContent=r.k;$(".pv .e",el).textContent=r.e};
+  grp.onclick=e=>{const b=e.target.closest(".opt-chip");if(!b)return;const g=mod.groups.find(x=>x.id===b.dataset.g),oi=+b.dataset.o;if(g.opts[oi].pro&&!need(tx(g.opts[oi].e)))return;
+    let s=B.sel[g.id]||[];if(g.multi){s=s.includes(oi)?s.filter(x=>x!==oi):[...s,oi]}else{s=s.includes(oi)?[]:[oi]}B.sel[g.id]=s;save();drawG();drawP()};
+  grp.oninput=e=>{const i=e.target.dataset.i;if(!i)return;B.inp[i]=e.target.value;save();drawP()};
+  el.querySelector(".grid3").onclick=e=>{const a=e.target.dataset.a;const r=text();if(a==="show")show(r.k,r.e);else if(a==="say")speak(r.k);else if(a==="copy")copy(r.k)};
+  if(!B.init&&mod.defaults){B.sel=JSON.parse(JSON.stringify(mod.defaults));B.init=1;save()}
+  drawG();drawP();
+};
+/* checklist: sections[{t,items:[{e,d,due}]}], anchor{t} */
+M.checklist=(el,mod,id)=>{
+  const B=bag(id);B.c=B.c||{};
+  const draw=()=>{const pro=PRO();const an=mod.anchor?parseD(B.anchor):null;let tot=0,done=0;
+    let html=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}`;
+    if(mod.anchor)html+=`<div class="card"><label class="f" style="margin:0"><span>${esc(tx(mod.anchor.t))}</span><input type="date" id="anc" value="${B.anchor||""}"></label></div>`;
+    html+=`<div class="prog"><div class="bar"><i style="width:0"></i></div><b class="pc"></b></div>`;
+    mod.sections.forEach((s,si)=>{const fn=freeN(s,s.items.length);html+=`<div class="secT">${esc(tx(s.t))}</div><div class="card" style="padding:4px 14px">`;
+      s.items.forEach((it,ii)=>{const k=si+"-"+ii,lock=!pro&&ii>=fn,on=!!B.c[k];tot++;if(on)done++;
+        let due="";if(it.due!=null&&an){const d=addD(an,it.due),n=dleft(d);due=`<span class="due ${on?"b-gray":n<0?"b-red":n<=7?"b-orange":"b-blue"}">${d.getMonth()+1}/${d.getDate()} · ${n<0?(-n)+"d "+t("overdue"):n===0?t("today"):"D-"+n}</span>`}
+        html+=`<div class="chk${on?" done":""}" data-k="${k}"><input type="checkbox" ${on?"checked":""} ${lock?"disabled":""}><div class="tx"><span>${esc(tx(it.e))}</span>${due}${lock?`<span class="lock">${t("full")}</span>`:it.d?`<small>${rich(tx(it.d))}</small>`:""}</div></div>`});
+      html+="</div>"});
+    if(mod.anchor)html+=`<button class="btn block" id="ics" style="margin-top:6px">${t("export")}</button>`;
+    html+=`<button class="btn ghost block" id="rst" style="margin-top:10px">${t("clear")}</button>`;
+    el.innerHTML=html;const pc=tot?Math.round(done/tot*100):0;$(".bar i",el).style.width=pc+"%";$(".pc",el).textContent=`${done}/${tot} ${t("progress")}`;
+    const ai=$("#anc",el);if(ai)ai.onchange=e=>{B.anchor=e.target.value;save();draw()};
+    const ib=$("#ics",el);if(ib)ib.onclick=()=>{if(!need(t("export")))return;if(!an){toast(tx(mod.anchor.t));return}const ev=[];mod.sections.forEach(s=>s.items.forEach(it=>{if(it.due!=null)ev.push({date:addD(an,it.due),title:tx(it.e),desc:tx(it.d||"")})}));ics(ev,A.slug+".ics")};
+    $("#rst",el).onclick=async()=>{if(await ask(t("resetAsk"))){B.c={};save();draw()}}};
+  el.onclick=e=>{const r=e.target.closest(".chk");if(!r||e.target.closest(".kc"))return;const cb=$("input",r);if(cb.disabled){need(r.querySelector(".tx span").textContent);return}if(e.target!==cb)cb.checked=!cb.checked;B.c[r.dataset.k]=cb.checked;save();draw()};
+  draw();
+};
+/* guide: sections[{t,p:[..],li:[..]}], calls[{n,t,d}] */
+M.guide=(el,mod,id)=>{const pro=PRO();const fn=mod.free!=null?mod.free:Math.max(1,Math.ceil(mod.sections.length*.5));
+  let html=mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:"";
+  if(mod.calls)html+=mod.calls.map(c=>`<a class="call" href="tel:${c.n.replace(/[^0-9+]/g,"")}"><span class="num">${esc(c.n)}</span><span class="tx"><b>${esc(tx(c.t))}</b><small>${esc(tx(c.d||""))}</small></span></a>`).join("");
+  html+=mod.sections.map((s,i)=>{const lock=!pro&&i>=fn;return `<div class="acc${i===0&&!mod.calls?" open":""}" data-i="${i}"><button>${esc(tx(s.t))}${lock?`<span class="lock">${t("full")}</span>`:""}</button><div class="bd">${lock?"":(s.p||[]).map(p=>`<p>${rich(tx(p))}</p>`).join("")+(s.li?`<ul>${s.li.map(x=>`<li>${rich(tx(x))}</li>`).join("")}</ul>`:"")}</div></div>`}).join("");
+  el.innerHTML=html;
+  el.onclick=e=>{const b=e.target.closest(".acc > button");if(!b)return;const a=b.parentElement;if(!pro&&+a.dataset.i>=fn){need(b.textContent);return}a.classList.toggle("open")};
+};
+/* quiz: sets[{t,items:[{k,e,r}]}] or gen */
+M.quiz=(el,mod,id)=>{
+  const B=bag(id);B.known=B.known||{};let set=0,mode="flash",rev=false,idx=0,flip=false,sc=[0,0],deck=[];
+  const sets=mod.gen?GEN[mod.gen](mod):mod.sets;
+  const freeSet=i=>PRO()||i<(mod.freeSets||1);
+  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const start=()=>{const s=sets[set];deck=shuffle(s.items.map((_,i)=>i));idx=0;flip=false;sc=[0,0]};
+  const top=()=>`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="seg"><button data-m="flash" class="${mode==="flash"?"on":""}">${t("flash")}</button><button data-m="quiz" class="${mode==="quiz"?"on":""}">${t("quiz")}</button></div><div class="chips">${sets.map((s,i)=>`<button class="chip${i===set?" on":""}" data-s="${i}">${esc(tx(s.t))}${freeSet(i)?"":" 🔒"}</button>`).join("")}</div>`;
+  const draw=()=>{const s=sets[set],it=s.items[deck[idx]];const kn=Object.keys(B.known).filter(k=>k.startsWith(set+"-")).length;
+    if(mode==="flash"){el.innerHTML=top()+`<div class="flash">${rev&&!flip?`<div class="e" style="margin:0;font-size:1.4em">${esc(tx(it.e))}</div>`:`<div class="k">${esc(it.k)}</div><div class="r">${esc(it.r||"")}</div>`}${flip?(rev?`<div class="e">${esc(tx(it.e))}</div>`:`<div class="e">${esc(tx(it.e))}</div>`):`<div class="hint" style="margin-top:16px">${t("tapFlip")}</div>`}</div>
+      <div class="grid3"><button class="btn" data-a="say">${t("speak")}</button><button class="btn ghost" data-a="again">${t("again")}</button><button class="btn pri" data-a="got">${t("gotit")}</button></div>
+      <p class="hint center">${idx+1} / ${deck.length} · ${kn} ${t("known")}</p><label class="switch"><span>${t("reverse")}</span><input type="checkbox" id="rev" ${rev?"checked":""}></label>`;}
+    else{const pool=s.items.map((x,i)=>i).filter(i=>i!==deck[idx]);shuffle(pool);const ch=shuffle([deck[idx],...pool.slice(0,3)]);
+      el.innerHTML=top()+`<div class="flash" style="min-height:160px;cursor:default">${rev?`<div class="e" style="margin:0;font-size:1.4em">${esc(tx(it.e))}</div>`:`<div class="k">${esc(it.k)}</div><div class="r">${esc(it.r||"")}</div>`}</div><div class="opts">${ch.map(i=>`<button class="opt" data-i="${i}">${rev?esc(s.items[i].k):esc(tx(s.items[i].e))}</button>`).join("")}</div><p class="hint center">${t("score")}: ${sc[0]} / ${sc[1]}</p>`}};
+  el.onclick=e=>{const ch=e.target.closest(".chip");if(ch){const i=+ch.dataset.s;if(!freeSet(i)){need(ch.textContent);return}set=i;start();draw();return}
+    const sg=e.target.closest(".seg button");if(sg){mode=sg.dataset.m;start();draw();return}
+    if(e.target.id==="rev"){rev=e.target.checked;flip=false;draw();return}
+    const s=sets[set],it=s.items[deck[idx]];
+    if(e.target.closest(".flash")&&mode==="flash"){flip=!flip;if(flip)speak(it.k);draw();return}
+    const a=e.target.dataset.a;if(a==="say"){speak(it.k);return}
+    if(a==="again"){deck.push(deck[idx]);idx++;flip=false;if(idx>=deck.length)start();draw();return}
+    if(a==="got"){B.known[set+"-"+deck[idx]]=1;save();idx++;flip=false;if(idx>=deck.length)start();draw();return}
+    const op=e.target.closest(".opt");if(op&&!op.disabled){const ok=+op.dataset.i===deck[idx];sc[1]++;if(ok)sc[0]++;op.classList.add(ok?"ok":"no");if(!ok)$$(".opt",el).find(b=>+b.dataset.i===deck[idx]).classList.add("ok");$$(".opt",el).forEach(b=>b.disabled=true);speak(it.k);setTimeout(()=>{idx++;if(idx>=deck.length){toast(`${t("score")}: ${sc[0]}/${sc[1]}`);start()}draw()},1100)}};
+  start();draw();
+};
+/* info card: fields[{id,e,k}] */
+M.info=(el,mod,id)=>{const B=bag(id);B.v=B.v||{};
+  el.innerHTML=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}${mod.fields.map(f=>`<label class="f"><span>${esc(tx(f.e))} · ${esc(f.k)}</span><input data-f="${f.id}" value="${esc(B.v[f.id]||"")}" placeholder="${esc(tx(f.ph||""))}"></label>`).join("")}<div class="pv"><div class="k"></div><div class="e"></div></div><div class="grid3"><button class="btn pri" data-a="show">${t("show")}</button><button class="btn" data-a="say">${t("speak")}</button><button class="btn" data-a="copy">${t("copy")}</button></div>`;
+  const txt=()=>{const ks=[],es=[];if(mod.head){ks.push(mod.head.k);es.push(tx(mod.head.e))}mod.fields.forEach(f=>{const v=(B.v[f.id]||"").trim();if(v){ks.push(`${f.k}: ${v}`);es.push(`${tx(f.e)}: ${v}`)}});return{k:ks.join("\n"),e:es.join("\n")}};
+  const dp=()=>{const r=txt();$(".pv .k",el).textContent=r.k;$(".pv .e",el).textContent=r.e};
+  el.oninput=e=>{const f=e.target.dataset.f;if(!f)return;B.v[f]=e.target.value;save();dp()};
+  $(".grid3",el).onclick=e=>{const a=e.target.dataset.a,r=txt();if(a==="show")show(r.k,r.e);else if(a==="say")speak(r.k);else if(a==="copy")copy(r.k+"\n\n"+r.e)};dp();
+};
+/* ---------- calendar export ---------- */
+function ics(events,name){const ymd=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}`;const f=s=>String(s||"").replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");const st=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const o=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//OMNIVERSUM LAB//Korea Helper//EN"];events.forEach((ev,i)=>{o.push("BEGIN:VEVENT",`UID:${A.slug}-${i}-${ymd(ev.date)}@omniversum`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${ymd(ev.date)}`,`DTEND;VALUE=DATE:${ymd(addD(ev.date,1))}`,`SUMMARY:${f(ev.title)}`);if(ev.desc)o.push(`DESCRIPTION:${f(ev.desc)}`);(ev.alarms||["-P3D","PT9H"]).forEach(a=>o.push("BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${f(ev.title)}`,`TRIGGER:${a}`,"END:VALARM"));o.push("END:VEVENT")});o.push("END:VCALENDAR");dl(new Blob([o.join("\r\n")],{type:"text/calendar"}),name)}
+/* ---------- Korean number reading ---------- */
+const SINO=["","일","이","삼","사","오","육","칠","팔","구"];
+function sino(n){n=Math.floor(n);if(n===0)return"영";const U=[["조",1e12],["억",1e8],["만",1e4]];let out=[];for(const[u,v]of U){const q=Math.floor(n/v);if(q){out.push((u==="만"&&q===1?"":sino4(q))+u);n%=v}}if(n)out.push(sino4(n));return out.join(" ")}
+function sino4(n){let s="";const D=[["천",1000],["백",100],["십",10]];for(const[u,v]of D){const q=Math.floor(n/v);if(q){s+=(q===1?"":SINO[q])+u;n%=v}}if(n)s+=SINO[n];return s}
+const NAT=["","하나","둘","셋","넷","다섯","여섯","일곱","여덟","아홉"],NATC=["","한","두","세","네","다섯","여섯","일곱","여덟","아홉"],NAT10=["","열","스물","서른","마흔","쉰","예순","일흔","여든","아흔"];
+function native(n,counter){const t10=Math.floor(n/10),o=n%10;if(counter&&n===20&&o===0)return"스무";return NAT10[t10]+(counter?NATC[o]:NAT[o])}
+const ROM_N={"일":"il","이":"i","삼":"sam","사":"sa","오":"o","육":"yuk","칠":"chil","팔":"pal","구":"gu","십":"sip","백":"baek","천":"cheon","만":"man","억":"eok","조":"jo","영":"yeong"};
+const romSino=s=>s.split(" ").map(w=>[...w].map(c=>ROM_N[c]||c).join("")).join(" ");
+/* ---------- generators for quiz ---------- */
+const GEN={
+  numbers:()=>{const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const mk=(n,arr,f)=>arr.push(f(n));
+    const s1=[],s2=[],s3=[],s4=[];for(let i=0;i<30;i++){const n=r(1,99);mk(n,s1,n=>({k:sino(n),r:romSino(sino(n)),e:String(n)}))}
+    for(let i=1;i<=30;i++){const n=i<=10?i:r(11,99);const k=native(n,false);s2.push({k,r:"",e:String(n)})}
+    for(let i=0;i<30;i++){const n=r(1,999)*100*(Math.random()<.5?1:10);const k=sino(n)+" 원";s3.push({k,r:romSino(sino(n))+" won",e:"₩"+n.toLocaleString("en-US")})}
+    for(let i=0;i<30;i++){const h=r(1,12),m=[0,10,15,20,30,40,45,50][r(0,7)];const k=native(h,true)+" 시"+(m?" "+sino(m)+" 분":"");s4.push({k,r:"",e:`${h}:${p2(m)}`})}
+    return[{t:{en:"Sino-Korean 1–99",ko:"한자어 수 1–99"},items:s1},{t:{en:"Native Korean",ko:"고유어 수"},items:s2},{t:{en:"Prices (won)",ko:"가격"},items:s3},{t:{en:"Telling time",ko:"시간"},items:s4}]}
+};
+/* ---------- calculators ---------- */
+const field=(id,label,val,extra="")=>`<label class="f"><span>${label}</span><input id="${id}" inputmode="decimal" value="${val??""}" ${extra}></label>`;
+M.taxfree=(el,mod,id)=>{const B=bag(id);B.r=B.r||[{a:""}];
+  const draw=()=>{const pro=PRO();const rows=B.r;let tot=0,okc=0,vat=0;
+    let h=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="card"><p><b>${LANG==="ko"?"영수증별 결제 금액 (원)":"Amount per receipt (KRW)"}</b></p>`;
+    rows.forEach((r,i)=>{const a=num(r.a);const ok=a>=15000;h+=`<div class="row" style="margin:8px 0"><input class="inp" data-i="${i}" inputmode="numeric" value="${r.a?fmtN(num(r.a)):""}" placeholder="e.g. 85,000"><span class="badge ${!a?"b-gray":ok?"b-green":"b-red"}">${!a?"—":ok?(a<1e6?"OK":"OK · airport"):"< ₩15,000"}</span>${rows.length>1?`<button class="btn sm ghost" data-d="${i}">✕</button>`:""}</div>`;if(ok){tot+=a;okc++;vat+=a/11}});
+    h+=`<button class="btn sm" id="addr">+ ${LANG==="ko"?"영수증 추가":"Add receipt"}${pro||rows.length<2?"":" 🔒"}</button></div>`;
+    const lo=tot*.05,hi=tot*.07;
+    h+=`<div class="res"><small>${LANG==="ko"?"예상 환급액(대략)":"Estimated refund (rough)"}</small><div class="big-num">${tot?krw(lo)+" – "+krw(hi):"—"}</div><small>${LANG==="ko"?`환급 대상 영수증 ${okc}장 · 합계 ${krw(tot)} · 가격에 포함된 부가세 ${krw(vat)}`:`${okc} eligible receipt(s) · total ${krw(tot)} · VAT inside the price ${krw(vat)}`}</small></div>`;
+    if(tot>5e6)h+=`<div class="banner">${LANG==="ko"?"여행 중 즉시환급 한도(총 500만 원)를 넘었어요. 공항에서 환급 절차를 밟으세요.":"Over the ₩5,000,000 instant-refund trip limit — claim the rest at the airport."}</div>`;
+    h+=`<p class="hint">${LANG==="ko"?"수수료는 환급 사업자마다 달라 실제 금액은 영수증에 적힌 금액이 기준이에요.":"Operators charge different fees, so the amount on your tax-free receipt is what you actually get."}</p>`;
+    el.innerHTML=h};
+  el.oninput=e=>{const i=e.target.dataset.i;if(i==null)return;B.r[+i].a=e.target.value;save()};
+  el.addEventListener("change",e=>{if(e.target.dataset.i!=null)draw()});
+  el.onclick=e=>{if(e.target.id==="addr"){if(B.r.length>=2&&!need(LANG==="ko"?"영수증 여러 장":"Multiple receipts"))return;B.r.push({a:""});save();draw()}const d=e.target.dataset.d;if(d!=null){B.r.splice(+d,1);save();draw()}};
+  draw();
+};
+M.fx=(el,mod,id)=>{const B=bag(id);B.cur=B.cur||"USD";B.rate=B.rate||{USD:1400,EUR:1500,JPY:9.5,CNY:195,GBP:1800,AUD:920,CAD:1010,SGD:1080,THB:41,VND:.055,PHP:24,IDR:.087,MYR:315,TWD:44,INR:16.5};B.amt=B.amt??"10000";
+  const draw=()=>{const r=num(B.rate[B.cur]);const a=num(B.amt);const k=sino(a);
+    el.innerHTML=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="card"><label class="f"><span>${LANG==="ko"?"통화":"Your currency"}</span><select id="cur">${Object.keys(B.rate).map(c=>`<option ${c===B.cur?"selected":""}>${c}</option>`).join("")}</select></label>${field("rate",`1 ${B.cur} = ? KRW (${LANG==="ko"?"오늘 환율을 직접 넣어 주세요":"type today's rate"})`,B.rate[B.cur])}${field("amt","KRW ₩",B.amt?fmtN(num(B.amt)):"",'inputmode="numeric"')}</div>
+    <div class="res"><small>≈ ${B.cur}</small><div class="big-num">${r?(a/r).toLocaleString("en-US",{maximumFractionDigits:2}):"—"}</div><small>${esc(k)} 원 · ${esc(romSino(k))} won</small></div>
+    <div class="grid3">${[1000,5000,10000,50000,100000,500000].map(v=>`<button class="btn sm" data-v="${v}">₩${fmtN(v)}</button>`).join("")}</div>
+    <div class="card" style="margin-top:12px"><p><b>${LANG==="ko"?"한국 가격 읽는 법":"How Koreans say prices"}</b></p><p>${rich(tx({en:"Korean counts in units of 10,000: [[만|man = 10,000]]. ₩35,000 = 삼만 오천 원 (3 man + 5 thousand). [[천|cheon = 1,000]], [[백|baek = 100]], [[십만|simman = 100,000]].",ko:"한국어는 만 단위로 셉니다."}))}</p><button class="btn sm" data-say="${esc(k)} 원">${t("speak")}: ${esc(k)} 원</button></div>`};
+  el.onchange=e=>{if(e.target.id==="cur"){B.cur=e.target.value;save();draw()}};
+  el.oninput=e=>{if(e.target.id==="rate"){B.rate[B.cur]=e.target.value;save();updRes()}if(e.target.id==="amt"){B.amt=String(num(e.target.value));save();updRes()}};
+  const updRes=()=>{const r=num(B.rate[B.cur]),a=num(B.amt),k=sino(a);$(".res .big-num",el).textContent=r?(a/r).toLocaleString("en-US",{maximumFractionDigits:2}):"—";$(".res small:last-child",el).textContent=`${k} 원 · ${romSino(k)} won`;const sb=$("[data-say]",el);sb.dataset.say=k+" 원";sb.textContent=`${t("speak")}: ${k} 원`};
+  el.onclick=e=>{const v=e.target.dataset.v;if(v){B.amt=v;save();draw()}const s=e.target.dataset.say;if(s)speak(s)};
+  draw();
+};
+M.split=(el,mod,id)=>{const B=bag(id);B.tot=B.tot||"";B.n=B.n||"2";B.rd=B.rd||"100";B.ex=B.ex||[];
+  const draw=()=>{const tot=num(B.tot),n=Math.max(1,Math.floor(num(B.n))),rd=num(B.rd)||1;const each=Math.ceil(tot/n/rd)*rd;const extra=each*n-tot;
+    el.innerHTML=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="card">${field("tot",LANG==="ko"?"총 금액 (원)":"Total bill (KRW)",B.tot?fmtN(tot):"",'inputmode="numeric"')}${field("n",LANG==="ko"?"인원":"People",B.n,'inputmode="numeric"')}<label class="f"><span>${LANG==="ko"?"올림 단위":"Round up to"}</span><select id="rd">${["1","100","500","1000"].map(v=>`<option value="${v}" ${v===B.rd?"selected":""}>₩${v}</option>`).join("")}</select></label></div>
+    <div class="res"><small>${LANG==="ko"?"1인당":"Each person pays"}</small><div class="big-num">${tot?krw(each):"—"}</div><small>${tot?`${LANG==="ko"?"남는 금액":"Extra collected"} ${krw(extra)}`:""}</small></div>
+    <div class="card"><p><b>${LANG==="ko"?"송금 요청 메시지":"Message to the group"}</b></p><div class="pv" style="margin:8px 0"><div class="k" id="msgk"></div><div class="e" id="msge"></div></div><div class="grid2"><button class="btn" id="cpk">${t("copyKo")}</button><button class="btn" id="cpe">${t("copy")} (EN)</button></div></div>
+    <p class="hint">${LANG==="ko"?"한국에는 팁 문화가 거의 없어요.":"Tipping is not expected in Korea."}</p>`;
+    const k=`총 ${fmtN(tot)}원 나왔어요! ${n}명이라 1인당 ${fmtN(each)}원씩 보내 주세요. 고마워요 😊`,e=`Total was ₩${fmtN(tot)}. Split ${n} ways: please send ₩${fmtN(each)} each. Thanks!`;
+    $("#msgk",el).textContent=k;$("#msge",el).textContent=e;$("#cpk",el).onclick=()=>{if(need(t("copyKo")))copy(k)};$("#cpe",el).onclick=()=>copy(e)};
+  el.onchange=e=>{const i=e.target.id;if(i==="tot")B.tot=String(num(e.target.value));if(i==="n")B.n=e.target.value;if(i==="rd")B.rd=e.target.value;save();draw()};
+  draw();
+};
+M.wage=(el,mod,id)=>{const B=bag(id);const d={w:String(mod.minWage||10700),h:"5",days:"5",ot:"0",night:"0",five:true,tax:false};for(const k in d)if(B[k]==null)B[k]=d[k];
+  const draw=()=>{const pro=PRO();const w=num(B.w),h=num(B.h),dy=num(B.days),wh=h*dy;const base=w*wh;const hol=wh>=15?w*Math.min(wh,40)/40*8:0;const ot=num(B.ot),ng=num(B.night);const prem=B.five?(ot+ng)*w*.5:0;const otpay=ot*w;const week=base+hol+otpay+prem;const month=week*365/7/12;const tax=B.tax?month*.033:0;
+    el.innerHTML=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="card">${field("w",LANG==="ko"?"시급 (원)":"Hourly wage (KRW)",fmtN(w))}${w&&w<(mod.minWage||10700)?`<div class="banner">${LANG==="ko"?"2027년 최저임금보다 낮아요.":"Below the 2027 minimum wage (₩"+fmtN(mod.minWage||10700)+")."}</div>`:""}<div class="grid2">${field("h",LANG==="ko"?"하루 시간":"Hours per day",B.h)}${field("days",LANG==="ko"?"주 근무일":"Days per week",B.days)}</div><div class="grid2">${field("ot",(LANG==="ko"?"주 연장 근로(시간)":"Overtime hrs/week")+(pro?"":" 🔒"),B.ot,pro?"":"disabled")}${field("night",(LANG==="ko"?"주 야간 근로(시간)":"Night hrs/week (22–06)")+(pro?"":" 🔒"),B.night,pro?"":"disabled")}</div>
+      <label class="switch"><span>${LANG==="ko"?"5인 이상 사업장":"Workplace has 5+ employees"}</span><input type="checkbox" id="five" ${B.five?"checked":""}></label><label class="switch"><span>${LANG==="ko"?"3.3% 원천징수(프리랜서)":"3.3% withholding (freelancer)"}</span><input type="checkbox" id="tax" ${B.tax?"checked":""}></label></div>
+    <div class="res"><small>${LANG==="ko"?"월 예상(세전)":"Monthly estimate"}</small><div class="big-num">${krw(month-tax)}</div><small>${LANG==="ko"?"주":"Week"} ${krw(week)}</small></div>
+    <div class="card"><div class="kv"><span>${LANG==="ko"?"기본급":"Base pay"} (${wh}h)</span><b>${krw(base)}</b></div><div class="kv"><span>${LANG==="ko"?"주휴수당":"Weekly holiday allowance"}</span><b>${krw(hol)}</b></div><div class="kv"><span>${LANG==="ko"?"연장·야간 가산":"Overtime/night premium"}</span><b>${krw(otpay+prem)}</b></div>${B.tax?`<div class="kv"><span>3.3%</span><b>−${krw(tax)}</b></div>`:""}</div>
+    <p class="hint">${tx(mod.note||"")}</p>`};
+  el.onchange=e=>{const i=e.target.id;if(["w","h","days","ot","night"].includes(i))B[i]=String(num(e.target.value));if(i==="five"||i==="tax")B[i]=e.target.checked;save();draw()};
+  draw();
+};
+M.rent=(el,mod,id)=>{const B=bag(id);B.dep=B.dep??"10000000";B.mon=B.mon??"600000";B.rate=B.rate??"";B.tgt=B.tgt??"";
+  const draw=()=>{const dep=num(B.dep),mon=num(B.mon),r=num(B.rate)/100;const tgt=num(B.tgt);const newMon=r&&B.tgt!==""?Math.max(0,mon+(dep-tgt)*r/12):null;const jeonse=r?dep+mon*12/r:null;
+    el.innerHTML=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="card">${field("dep",LANG==="ko"?"보증금 (원)":"Deposit — 보증금 (KRW)",fmtN(dep))}${field("mon",LANG==="ko"?"월세 (원)":"Monthly rent — 월세 (KRW)",fmtN(mon))}${field("rate",LANG==="ko"?"전월세 전환율 (%)":"Conversion rate — 전환율 (%)",B.rate,'placeholder="e.g. 5.5"')}${field("tgt",LANG==="ko"?"바꾸고 싶은 보증금 (원)":"New deposit you want (KRW)",B.tgt?fmtN(tgt):"",'placeholder="e.g. 5,000,000"')}</div>
+    <div class="res"><small>${LANG==="ko"?"바뀐 월세(추정)":"New monthly rent (estimate)"}</small><div class="big-num">${newMon!=null?krw(newMon):"—"}</div><small>${jeonse?`${LANG==="ko"?"전세로 환산":"Equivalent jeonse"} ≈ ${krw(jeonse)}`:LANG==="ko"?"전환율을 넣어 주세요":"Enter the conversion rate"}</small></div>
+    <p class="hint">${tx(mod.note||"")}</p>`};
+  el.onchange=e=>{const i=e.target.id;if(i==="rate")B.rate=e.target.value;else if(["dep","mon","tgt"].includes(i))B[i]=e.target.value===""?"":String(num(e.target.value));save();draw()};draw();
+};
+M.size=(el,mod,id)=>{let cur=0;const draw=()=>{const T=mod.tables[cur];const pro=PRO();const lock=!pro&&cur>=(mod.free||1);
+  el.innerHTML=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="chips">${mod.tables.map((x,i)=>`<button class="chip${i===cur?" on":""}" data-i="${i}">${esc(tx(x.t))}${!pro&&i>=(mod.free||1)?" 🔒":""}</button>`).join("")}</div>${lock?`<div class="empty"><div class="big">${t("full")}</div><button class="btn pri" id="go">${t("unlock")}</button></div>`:`<div class="card" style="overflow:auto"><table class="tbl"><tr>${T.h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${T.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>${T.note?`<p class="hint">${rich(tx(T.note))}</p>`:""}`}`};
+  el.onclick=e=>{const c=e.target.closest(".chip");if(c){cur=+c.dataset.i;draw()}if(e.target.id==="go")go("v-set");const tr=e.target.closest("tr");if(tr&&tr.parentElement){$$("tr",el).forEach(x=>x.classList.remove("hl"));if(tr.querySelector("td"))tr.classList.add("hl")}};draw()};
+M.budget=(el,mod,id)=>{const B=bag(id);B.list=B.list||[];B.lim=B.lim||"";B.rate=B.rate||"";B.cur=B.cur||"USD";const cats=mod.cats;
+  const draw=()=>{const pro=PRO();const tot=B.list.reduce((a,x)=>a+x.a,0);const by={};B.list.forEach(x=>by[x.c]=(by[x.c]||0)+x.a);const lim=num(B.lim);const r=num(B.rate);
+    el.innerHTML=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="res"><small>${t("total")}</small><div class="big-num">${krw(tot)}</div><small>${r?`≈ ${(tot/r).toLocaleString("en-US",{maximumFractionDigits:0})} ${B.cur}`:""}${lim?` · ${Math.round(tot/lim*100)}% of ${krw(lim)}`:""}</small></div>
+    ${lim?`<div class="bar" style="margin:-4px 0 12px"><i style="width:${Math.min(100,tot/lim*100)}%;background:${tot>lim?"var(--red)":"var(--brand)"}"></i></div>`:""}
+    <div class="card"><div class="grid2"><select id="c" class="inp">${cats.map((c,i)=>`<option value="${i}">${esc(tx(c))}</option>`).join("")}</select><input id="a" class="inp" inputmode="numeric" placeholder="${t("amount")} ₩"></div><div class="row" style="margin-top:8px"><input id="nt" class="inp" placeholder="${t("note")}"><input id="dt" class="inp" type="date" value="${isoD(today())}" style="max-width:150px"></div><button class="btn pri block" id="add" style="margin-top:8px">${t("add")}${!pro&&B.list.length>=(mod.freeMax||15)?" 🔒":""}</button></div>
+    <div class="card">${cats.map((c,i)=>by[i]?`<div class="kv"><span>${esc(tx(c))}</span><b>${krw(by[i])}</b></div>`:"").join("")||`<p>${t("empty")}</p>`}</div>
+    <div class="list">${B.list.slice().reverse().map(x=>`<div class="item" style="cursor:default"><div class="meta"><div class="nm">${krw(x.a)} · ${esc(tx(cats[x.c]))}</div><div class="sub">${x.d} ${esc(x.n||"")}</div></div><button class="btn sm ghost" data-del="${x.id}">${t("del")}</button></div>`).join("")}</div>
+    <div class="card" style="margin-top:12px"><div class="grid2">${field("lim",(LANG==="ko"?"예산 (원)":"Budget (KRW)"),B.lim?fmtN(num(B.lim)):"")}${field("rate",`1 ${B.cur} = ? KRW`,B.rate)}</div><button class="btn block" id="csv">CSV${pro?"":" 🔒"}</button></div>`};
+  el.onclick=e=>{if(e.target.id==="add"){if(B.list.length>=(mod.freeMax||15)&&!need(t("add")))return;const a=num($("#a",el).value);if(!a)return;B.list.push({id:Date.now(),a,c:+$("#c",el).value,n:$("#nt",el).value.trim(),d:$("#dt",el).value});save();draw()}
+    const d=e.target.dataset.del;if(d){B.list=B.list.filter(x=>String(x.id)!==d);save();draw()}
+    if(e.target.id==="csv"){if(!need("CSV"))return;const rows=[["date","amount_krw","category","note"],...B.list.map(x=>[x.d,x.a,tx(cats[x.c]),x.n])];dl(new Blob(["﻿"+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv"}),A.slug+".csv")}};
+  el.onchange=e=>{if(e.target.id==="lim"){B.lim=String(num(e.target.value));save();draw()}if(e.target.id==="rate"){B.rate=e.target.value;save();draw()}};draw()};
+M.dates=(el,mod,id)=>{const B=bag(id);B.list=B.list||[];
+  const draw=()=>{const pro=PRO();const L=B.list.slice().sort((a,b)=>a.d.localeCompare(b.d));
+    el.innerHTML=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="card"><label class="f"><span>${LANG==="ko"?"항목":"What expires?"}</span><select id="k" class="inp">${mod.kinds.map((k,i)=>`<option value="${i}">${esc(tx(k))}</option>`).join("")}</select></label><div class="row"><input id="d" type="date" class="inp"><button class="btn pri" id="add">${t("add")}${!pro&&B.list.length>=(mod.freeMax||2)?" 🔒":""}</button></div></div>
+    <div class="list">${L.map(x=>{const n=dleft(parseD(x.d));return `<div class="item" style="cursor:default"><div class="thumb" style="${n<0?"background:var(--red-soft);color:var(--red)":n<=30?"background:var(--orange-soft);color:var(--orange)":""}">${n<0?"!":"D-"+n}</div><div class="meta"><div class="nm">${esc(tx(mod.kinds[x.k]))}</div><div class="sub">${x.d} · ${n<0?(-n)+" "+(LANG==="ko"?"일 지남":"days overdue"):n+" "+t("daysLeft")}</div></div><button class="btn sm ghost" data-del="${x.id}">${t("del")}</button></div>`}).join("")||`<div class="empty">${t("empty")}</div>`}</div>
+    ${L.length?`<button class="btn block" id="ics" style="margin-top:12px">${t("export")}${pro?"":" 🔒"}</button>`:""}<p class="hint">${tx(mod.note||"")}</p>`};
+  el.onclick=e=>{if(e.target.id==="add"){if(B.list.length>=(mod.freeMax||2)&&!need(t("add")))return;const d=$("#d",el).value;if(!d)return;B.list.push({id:Date.now(),k:+$("#k",el).value,d});save();draw()}
+    const d=e.target.dataset.del;if(d){B.list=B.list.filter(x=>String(x.id)!==d);save();draw()}
+    if(e.target.id==="ics"){if(!need(t("export")))return;const ev=[];B.list.forEach(x=>{const dd=parseD(x.d);(mod.remind||[120,30,14]).forEach(r=>{const at=addD(dd,-r);if(at>=today())ev.push({date:at,title:`${tx(mod.kinds[x.k])}: ${r} days left`,desc:tx(mod.note||"")})});ev.push({date:dd,title:`${tx(mod.kinds[x.k])} expires today`})});ics(ev,A.slug+".ics")}};draw()};
+M.holidays=(el,mod,id)=>{const draw=()=>{const pro=PRO();const td=today();
+  el.innerHTML=`${mod.intro?`<div class="banner info">${rich(tx(mod.intro))}</div>`:""}<div class="list">${mod.days.map(h=>{const d=parseD(h.d),n=dleft(d);return `<div class="ph ko1" style="display:flex;gap:12px;align-items:center"><div class="thumb">${d.getMonth()+1}/${d.getDate()}<br><small>${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]}</small></div><div class="meta"><div class="nm">${esc(tx(h.e))}</div><div class="sub">${esc(h.k)} · ${esc(h.r||"")}</div>${h.n?`<div class="sub">${esc(tx(h.n))}</div>`:""}</div><span class="badge ${n<0?"b-gray":n<=14?"b-orange":"b-blue"}">${n<0?"✓":"D-"+n}</span></div>`}).join("")}</div><button class="btn block" id="ics" style="margin-top:12px">${t("export")}${pro?"":" 🔒"}</button>`};
+  el.onclick=e=>{if(e.target.id==="ics"){if(!need(t("export")))return;ics(mod.days.map(h=>({date:parseD(h.d),title:`${tx(h.e)} (${h.k})`,alarms:["-P7D"]})),"korea-holidays-2027.ics")}};draw()};
+/* =========================================================
+   APP SHELL
+   ========================================================= */
+let current=null;
+function go(id){current=id;$$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));$$("section.view").forEach(v=>v.classList.toggle("on",v.id===id));window.scrollTo(0,0)}
+function renderSettings(){const el=$("#v-set");const pro=PRO();
+  el.innerHTML=`<h2>${t("settings")}</h2>
+  <div class="card"><p><b>${t("code")}</b></p><p>${pro?t("proOn"):esc(tx(A.freeText))}</p>${pro?"":`<div class="grid2"><input id="lic" class="inp" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><button class="btn pri" id="licB">${t("unlock")}</button></div>`}</div>
+  <div class="card"><label class="f"><span>${t("lang")}</span><select id="lng"><option value="en" ${LANG==="en"?"selected":""}>English</option><option value="ko" ${LANG==="ko"?"selected":""}>한국어</option></select></label>
+  <label class="f"><span>${t("voice")}</span><input type="range" id="rate" min=".5" max="1.2" step=".1" value="${localStorage.getItem("kx.rate")||.9}"></label><button class="btn block" id="tst">${t("speak")}: 안녕하세요</button></div>
+  <div class="card"><p><b>${t("backup")}</b></p><p>${t("yourData")}</p><div class="grid2"><button class="btn" id="bkS">${t("bkSave")}</button><label class="btn">${t("bkLoad")}<input type="file" id="bkL" accept="application/json" hidden></label></div></div>
+  <div class="card" id="instC" style="display:none"><p><b>${t("install")}</b></p><button class="btn pri block" id="inst">${t("installBtn")}</button></div>
+  <div class="card"><p><b>${t("about")}</b></p><p>${esc(tx(A.about))}</p><p class="hint">${t("offline")}</p><p class="hint">${esc(tx(A.disclaimer))}</p></div>
+  <a class="btn block" href="${A.hub||"../"}" style="text-decoration:none">${t("more")}</a>
+  <div class="foot">${esc(A.name)} · OMNIVERSUM LAB · v${A.version||1}</div>`;
+  const lb=$("#licB",el);if(lb)lb.onclick=()=>register($("#lic",el).value);
+  $("#lng",el).onchange=e=>{LANG=e.target.value;localStorage.setItem("kx.lang",LANG);renderAll();go("v-set")};
+  $("#rate",el).onchange=e=>localStorage.setItem("kx.rate",e.target.value);$("#tst",el).onclick=()=>speak("안녕하세요");
+  $("#bkS",el).onclick=()=>{dl(new Blob([JSON.stringify({app:A.slug,v:1,at:new Date().toISOString(),data:S})],{type:"application/json"}),`${A.slug}-backup.json`);toast(t("bkDone"))};
+  $("#bkL",el).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!==A.slug)throw 0;S=d.data||{};save();renderAll();toast(t("restored"))}catch(_){toast(t("bkBad"))}};
+  if(deferred)$("#instC",el).style.display="block";$("#inst",el).onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("#instC",el).style.display="none"};
+}
+let deferred=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;const c=$("#instC");if(c)c.style.display="block"});
+function renderAll(){const cur=current;document.documentElement.lang=LANG;
+  $("#main").innerHTML=A.tabs.map(tb=>`<section class="view" id="v-${tb.id}"><h2>${esc(tx(tb.title||tb.label))}</h2>${PRO()?"":`<p class="hint" style="margin:-4px 0 10px">${t("freeNote")}</p>`}<div class="mod"></div></section>`).join("")+`<section class="view" id="v-set"></section>`;
+  $("#tabs").innerHTML=A.tabs.map(tb=>`<button data-v="v-${tb.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${tb.icon}</svg>${esc(tx(tb.label))}</button>`).join("")+`<button data-v="v-set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.1V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>${t("settings")}</button>`;
+  $$("#tabs button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+  A.tabs.forEach(tb=>{const el=$(`#v-${tb.id} .mod`);try{M[tb.mod.type](el,tb.mod,tb.id)}catch(err){el.innerHTML=`<div class="banner">Error: ${esc(err.message)}</div>`;console.error(err)}});
+  renderSettings();go(cur||"v-"+A.tabs[0].id)}
+function boot(){
+  $("#show").onclick=e=>{if(e.target.closest("[data-say]")){speak($("#show")._k);return}$("#show").classList.remove("on")};
+  const bk="kx.big";const ap=()=>document.body.classList.toggle("big",localStorage.getItem(bk)==="1");ap();$("#btnBig").onclick=()=>{localStorage.setItem(bk,localStorage.getItem(bk)==="1"?"0":"1");ap()};
+  $("#btnLang").onclick=()=>{LANG=LANG==="en"?"ko":"en";localStorage.setItem("kx.lang",LANG);$("#btnLang").textContent=LANG==="en"?"EN":"한";renderAll()};$("#btnLang").textContent=LANG==="en"?"EN":"한";
+  if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+  renderAll();
+}
+window.KX={speak,show,PRO,go,register};
+boot();
+})();
+
+</script>
+</body>
+</html>

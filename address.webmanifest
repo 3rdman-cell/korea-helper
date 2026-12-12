@@ -1,0 +1,26 @@
+{
+ "name": "Korean Address Helper · Korea Helper",
+ "short_name": "Address",
+ "start_url": "./address.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#0B7285",
+ "lang": "en",
+ "description": "Read and write Korean addresses; make a delivery address card",
+ "icons": [
+  {
+   "src": "address-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "address-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./address.html"
+}

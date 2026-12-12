@@ -1,0 +1,26 @@
+{
+ "name": "Emergency Alert Decoder · Korea Helper",
+ "short_name": "Alert Decoder",
+ "start_url": "./alerts.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#D9480F",
+ "lang": "en",
+ "description": "Understand Korean emergency text alerts and what to do",
+ "icons": [
+  {
+   "src": "alerts-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "alerts-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./alerts.html"
+}

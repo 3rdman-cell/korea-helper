@@ -1,0 +1,26 @@
+{
+ "name": "Korea Trip Budget · Korea Helper",
+ "short_name": "Trip Budget",
+ "start_url": "./tripbudget.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#1098AD",
+ "lang": "en",
+ "description": "Track trip spending in won with your home-currency total",
+ "icons": [
+  {
+   "src": "tripbudget-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "tripbudget-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./tripbudget.html"
+}

@@ -1,0 +1,26 @@
+{
+ "name": "Convenience Store Guide · Korea Helper",
+ "short_name": "Convenience",
+ "start_url": "./cvs.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#1971C2",
+ "lang": "en",
+ "description": "1+1 deals, heating food, top-ups and what the cashier says",
+ "icons": [
+  {
+   "src": "cvs-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "cvs-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./cvs.html"
+}

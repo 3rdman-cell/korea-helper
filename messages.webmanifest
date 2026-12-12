@@ -1,0 +1,26 @@
+{
+ "name": "Polite Message Templates · Korea Helper",
+ "short_name": "Messages",
+ "start_url": "./messages.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#FAB005",
+ "lang": "en",
+ "description": "Copy polite Korean texts for landlords, teachers, bosses and neighbours",
+ "icons": [
+  {
+   "src": "messages-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "messages-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./messages.html"
+}

@@ -1,0 +1,26 @@
+{
+ "name": "Hotel & Guesthouse Talk · Korea Helper",
+ "short_name": "Hotel Talk",
+ "start_url": "./hotel.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#087F5B",
+ "lang": "en",
+ "description": "Check-in, luggage, heating and fixing problems at your stay",
+ "icons": [
+  {
+   "src": "hotel-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "hotel-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./hotel.html"
+}

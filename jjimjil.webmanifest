@@ -1,0 +1,26 @@
+{
+ "name": "Jjimjilbang & Spa Guide · Korea Helper",
+ "short_name": "Jjimjilbang",
+ "start_url": "./jjimjil.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#D9480F",
+ "lang": "en",
+ "description": "How Korean bathhouses work, the rules, and what to say",
+ "icons": [
+  {
+   "src": "jjimjil-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "jjimjil-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./jjimjil.html"
+}

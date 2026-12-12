@@ -1,0 +1,26 @@
+{
+ "name": "Delivery Request Notes · Korea Helper",
+ "short_name": "Delivery Notes",
+ "start_url": "./delivery.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#E8590C",
+ "lang": "en",
+ "description": "Copy-ready Korean notes for food delivery and parcels",
+ "icons": [
+  {
+   "src": "delivery-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "delivery-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./delivery.html"
+}
