@@ -1,0 +1,26 @@
+{
+ "name": "Clinic & Hospital Talk · Korea Helper",
+ "short_name": "Clinic Talk",
+ "start_url": "./clinic.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#5F3DC4",
+ "lang": "en",
+ "description": "A Korean symptom card plus hospital words and phrases",
+ "icons": [
+  {
+   "src": "clinic-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "clinic-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./clinic.html"
+}

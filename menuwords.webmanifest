@@ -1,0 +1,26 @@
+{
+ "name": "Menu Word Decoder · Korea Helper",
+ "short_name": "Menu Words",
+ "start_url": "./menuwords.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#E8590C",
+ "lang": "en",
+ "description": "Read Korean menu boards: cooking styles, ingredients, portions",
+ "icons": [
+  {
+   "src": "menuwords-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "menuwords-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./menuwords.html"
+}

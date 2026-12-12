@@ -1,0 +1,26 @@
+{
+ "name": "Allergy & Diet Card · Korea Helper",
+ "short_name": "Allergy Card",
+ "start_url": "./allergycard.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#C92A2A",
+ "lang": "en",
+ "description": "Build a Korean card for allergies, vegan, vegetarian or halal",
+ "icons": [
+  {
+   "src": "allergycard-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "allergycard-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./allergycard.html"
+}

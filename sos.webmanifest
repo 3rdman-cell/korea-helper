@@ -1,0 +1,26 @@
+{
+ "name": "Emergency SOS Korea · Korea Helper",
+ "short_name": "SOS Korea",
+ "start_url": "./sos.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F6F8",
+ "theme_color": "#E03131",
+ "lang": "en",
+ "description": "Emergency numbers, a medical info card and SOS phrases",
+ "icons": [
+  {
+   "src": "sos-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "sos-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./sos.html"
+}
